@@ -18,9 +18,13 @@ extern motor LElevate1;
 extern motor LElevate2;
 
 extern motor Claw1;
+extern motor Claw2;
 extern motor ClawSmallSpin;
 extern motor ClawBigSpin;
+extern digital_out LClawPiston;
+extern digital_out RClawPiston;
 
 extern inertial Inertial1;
 extern controller Controller1;
 void  vexcodeInit( void );
+
