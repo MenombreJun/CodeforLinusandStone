@@ -99,7 +99,7 @@ bool auto_started = false;
 
 void pre_auton() {
   // Initializing Robot Configuration. DO NOT REMOVE!
-  vexcodeInit();
+  
   default_constants();
   Inertial1.calibrate();
   wait(2000, msec); // Wait for 2 seconds to allow the inertial sensor to calibrate
@@ -113,28 +113,13 @@ void pre_auton() {
     Brain.Screen.printAt(5, 120, "Selected Auton:");
     switch(current_auton_selection){
       case 0:
-        Brain.Screen.printAt(5, 140, "My First Auton");
+        Brain.Screen.printAt(5, 140, "Nothing");
         break;
       case 1:
-        Brain.Screen.printAt(5, 140, "Auton 2");
+        Brain.Screen.printAt(5, 140, "Auton 1");
         break;
       case 2:
-        Brain.Screen.printAt(5, 140, "Auton 3");
-        break;
-      case 3:
-        Brain.Screen.printAt(5, 140, "Auton 4");
-        break;
-      case 4:
-        Brain.Screen.printAt(5, 140, "Auton 5");
-        break;
-      case 5:
-        Brain.Screen.printAt(5, 140, "Auton 6");
-        break;
-      case 6:
-        Brain.Screen.printAt(5, 140, "Auton 7");
-        break;
-      case 7:
-        Brain.Screen.printAt(5, 140, "Auton 8");
+        Brain.Screen.printAt(5, 140, "Auton 2");
         break;
     }
     if(Brain.Screen.pressing()){
@@ -143,7 +128,7 @@ void pre_auton() {
     } else if (current_auton_selection == 8){
       current_auton_selection = 0;
     }
-    task::sleep(10);
+    task::sleep(50);
   }
 }
 
@@ -158,28 +143,13 @@ void autonomous(void) {
   auto_started = true;
   switch(current_auton_selection){ 
     case 0:
-      match_auton();
+
       break;
     case 1:         
-      drive_test();
+      left_match_auton();
       break;
     case 2:
-      turn_test();
-      break;
-    case 3:
-      swing_test();
-      break;
-    case 4:
-      full_test();
-      break;
-    case 5:
-      odom_test();
-      break;
-    case 6:
-      tank_odom_test();
-      break;
-    case 7:
-      holonomic_odom_test();
+      right_match_auton();
       break;
  }
 }
@@ -254,7 +224,6 @@ void usercontrol(void) {
     // This is the main execution loop for the user control program.
     // Each time through the loop your program should update motor + servo
     // values based on feedback from the joysticks.
-Brain.Screen.printAt(10, 60, "Elevator Position: %f", LElevate1.position(degrees));
     // ........................................................................
     // Insert user code here. This is where you use the joystick values to
     // update your motors, etc.
@@ -274,21 +243,21 @@ Brain.Screen.printAt(10, 60, "Elevator Position: %f", LElevate1.position(degrees
     else{
 
       if(LElevate1.position(degrees) > 300){
-      LElevate1.stop(hold);
-      LElevate2.stop(hold);
-      RElevate1.stop(hold);
-      RElevate2.stop(hold);
-      }
+        LElevate1.stop(hold);
+        LElevate2.stop(hold);
+        RElevate1.stop(hold);
+        RElevate2.stop(hold);
+       }
       else{
-      LElevate1.stop();
-      LElevate2.stop();
-      RElevate1.stop();
-      RElevate2.stop();
+        LElevate1.stop();
+        LElevate2.stop();
+        RElevate1.stop();
+        RElevate2.stop();
       }
       
     
     }
-  if(Controller1.ButtonL1.pressing()){
+  /* if(Controller1.ButtonL1.pressing()){
       Claw1.spin(fwd, 6, volt);            // claws open & close
     } 
     else if(Controller1.ButtonL2.pressing()){ 
@@ -311,7 +280,16 @@ Brain.Screen.printAt(10, 60, "Elevator Position: %f", LElevate1.position(degrees
     else if(Controller1.ButtonB.pressing() && Spin2 == 1){ 
       ClawBigSpin.spin(reverse, 6, volt);
       Spin2 = 0;
+    } */
+    if(Controller1.ButtonX.pressing()){
+      LClawPiston.set(true);
+      RClawPiston.set(true);            // claws piston
+    } 
+    else if(Controller1.ButtonY.pressing()){ 
+      LClawPiston.set(false);
+      RClawPiston.set(false);
     }
+    
     // ........................................................................
 
     //Replace this line with chassis.control_tank(); for tank drive 
@@ -333,6 +311,7 @@ int main() {
   Competition.drivercontrol(usercontrol);
 
   // Run the pre-autonomous function.
+  pre_auton();
    
   // Prevent main from exiting with an infinite loop.
   while (true) {

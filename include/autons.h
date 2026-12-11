@@ -14,4 +14,5 @@ void full_test();
 void odom_test();
 void tank_odom_test();
 void holonomic_odom_test();
-void match_auton();
+void left_match_auton();
+void right_match_auton();

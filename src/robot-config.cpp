@@ -27,7 +27,9 @@ motor LElevate2 = motor(PORT17, ratio18_1, false);
 motor Claw1 = motor(PORT10, ratio18_1, true);
 motor ClawSmallSpin = motor(PORT11, ratio18_1, false);
 motor ClawBigSpin = motor(PORT12, ratio18_1, true);
+digital_out LClawPiston = digital_out(Brain.ThreeWirePort.G);
+digital_out RClawPiston = digital_out(Brain.ThreeWirePort.H);
 
-inertial Inertial1 = inertial(PORT16);
+inertial Inertial1 = inertial(PORT9);
 controller Controller1 = controller();
 void  vexcodeInit( void );

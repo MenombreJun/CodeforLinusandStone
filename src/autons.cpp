@@ -41,6 +41,7 @@ void odom_constants(){
  */
 
 void drive_test(){
+  
   chassis.drive_distance(6);
   chassis.drive_distance(12);
   chassis.drive_distance(18);
@@ -129,20 +130,23 @@ void holonomic_odom_test(){
 }
 
 
-void match_auton(){
+void left_match_auton(){
   int x=1;
-  while (1) {
-    chassis.drive_distance(-12);
-    chassis.turn_to_angle(90);
+  
+    chassis.drive_distance(6);
+    chassis.turn_to_angle(20);
    // Piston1.set(true); //close claw in pre-auton
     MoveElevator(x);
     x++;
     if(x>3){
       x=1;
     }
-    chassis.drive_distance(12);
+     LClawPiston.set(true);
+      RClawPiston.set(true);      //open claw
+    chassis.drive_distance(6);
     wait(500, msec);
-    Claw1.spin(fwd, 6, volt);  //open claw
+      LClawPiston.set(false);
+      RClawPiston.set(false);      //close claw
     chassis.drive_distance(-12);
     chassis.turn_to_angle(0);
     MoveElevator(x);
@@ -150,9 +154,41 @@ void match_auton(){
     if(x>3){
       x=1;
     }
-    Claw1.spin(reverse, 6, volt); //close claw
+    LClawPiston.set(true);
+      RClawPiston.set(true);      //open claw //open claw
     chassis.drive_distance(12);
-    Claw1.spin(fwd, 6, volt); //open claws
-}
+   LClawPiston.set(false);
+      RClawPiston.set(false);      //close claw //close claws
+
+  }
+  void right_match_auton(){
+  int x=1;
   
-}
+    chassis.drive_distance(6);
+    chassis.turn_to_angle(20);
+   // Piston1.set(true); //close claw in pre-auton
+    MoveElevator(x);
+    x++;
+    if(x>3){
+      x=1;
+    }
+     LClawPiston.set(true);
+      RClawPiston.set(true);      //open claw
+    chassis.drive_distance(6);
+    wait(500, msec);
+      LClawPiston.set(false);
+      RClawPiston.set(false);      //close claw
+    chassis.drive_distance(-12);
+    chassis.turn_to_angle(0);
+    MoveElevator(x);
+    x++;
+    if(x>3){
+      x=1;
+    }
+    LClawPiston.set(true);
+      RClawPiston.set(true);      //open claw //open claw
+    chassis.drive_distance(12);
+   LClawPiston.set(false);
+      RClawPiston.set(false);      //close claw //close claws
+
+  }
